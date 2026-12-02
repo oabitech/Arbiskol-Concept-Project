@@ -1,0 +1,282 @@
+
+body{
+ font-family: "Space Grotesk", sans-serif;
+  margin: 0;
+  padding: 0px;
+}
+
+img{
+  max-width: 100%;
+  height: auto;
+}
+
+h1{
+  color: brown;
+  text-decoration: underline;
+}
+
+p{
+  color: red;
+  font-size: 16px;
+  font-family: "Manrope", sans-serif;
+}
+/* Navigation Bar Styles */
+/* nav{
+  height: 190px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+} */
+.navigation-wrapper{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 60px 100px;
+}
+/* .nav-links a{
+  font-size: 18px;s
+} */
+.nav-links a:hover{
+  color: #ffcc00;
+}
+.contact-info-wrapper{
+  color: white;
+}
+.address-wrapper{
+  color: white;
+}
+
+/* Left Column Style */
+.left-column{
+  display: flex;
+  align-items: center;
+}
+.contact-label{
+  color: white;
+  margin-right: 10px;
+}
+.contact-label .h2{
+  font-size: 20px;
+}
+.left-column > .contact-info-wrapper{
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 20px;
+}
+
+/* Center Column Style */
+.center-column{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.navigation-wrapper .nav-links a{
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-family: "Grotesk-medium", sans-serif;
+}
+
+/* Right Column Style */
+.right-column{
+  display: flex;
+  align-items: center;
+}
+.right-column .address-label{
+  color: white;
+  margin-right: 10px;
+}
+
+.menu-nav{
+  position: relative;
+}
+
+nav.home-menu-nav{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav .page-links{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav .page-links a{
+  text-decoration: none;
+  margin-right: 0;
+}
+
+nav .nav-links-wrapper{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-toggle{
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 1px solid #808000;
+  border-radius: 4px;
+  background: #000000;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menu-toggle span{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 768px){
+  nav{
+    height: auto;
+    min-height: 64px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .menu-toggle{
+    display: flex;
+  }
+
+  nav .page-links{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px;
+    background-color: #000000;
+    box-sizing: border-box;
+    z-index: 1001;
+  }
+
+  nav .page-links.is-open{
+    display: flex;
+  }
+
+  nav .page-links > div{
+    width: 100%;
+  }
+
+  nav .page-links a{
+    display: block;
+    padding: 12px;
+    color: #ffffff;
+  }
+
+  .home-navigation-wrapper,
+  .navigation-wrapper{
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper){
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "contact address"
+      "menu menu";
+    align-items: center;
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper) .left-column{
+    grid-area: contact;
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper) .center-columns{
+    grid-area: menu;
+    min-width: 0;
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper) .right-column{
+    grid-area: address;
+    justify-content: flex-end;
+    overflow-wrap: anywhere;
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper) .nav-links-wrapper{
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .home-navigation-wrapper{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand toggle"
+      "social social";
+  }
+
+  .home-navigation-wrapper .logo-wrapper{
+    grid-area: brand;
+  }
+
+  .home-navigation-wrapper .social-media-wrapper{
+    grid-area: social;
+  }
+
+  .home-navigation-wrapper .menu-toggle{
+    grid-area: toggle;
+    justify-self: end;
+  }
+
+  .services-navigation-wrapper{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "phone toggle"
+      "address address";
+  }
+
+  .services-navigation-wrapper .contact-info{
+    grid-area: phone;
+  }
+
+  .services-navigation-wrapper .menu-toggle{
+    grid-area: toggle;
+    justify-self: end;
+  }
+
+  .services-navigation-wrapper .address{
+    grid-area: address;
+  }
+
+  .social-media-wrapper i{
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 480px){
+  .navigation-wrapper:not(.services-navigation-wrapper){
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "contact"
+      "address"
+      "menu";
+  }
+
+  .navigation-wrapper:not(.services-navigation-wrapper) .right-column{
+    justify-content: flex-start;
+  }
+}
