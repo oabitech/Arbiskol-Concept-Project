@@ -1,0 +1,238 @@
+/* Styles for the Our Process page. */
+:root {
+  color-scheme: light;
+  --ink: #242424;
+  --olive: #808000;
+  --paper: #f7f6f2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Manrope", sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+.our-process-header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem clamp(1rem, 5vw, 4rem);
+  color: #fff;
+  background: #111;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+
+.logo-container img {
+  width: 4.5rem;
+}
+
+.nav-wrapper,
+.nav-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-media-wrapper,
+.page-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-media-wrapper a,
+.page-links-wrapper a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.page-links-wrapper a:hover,
+.page-links-wrapper a:focus-visible,
+.social-media-wrapper a:hover,
+.social-media-wrapper a:focus-visible {
+  color: #d7d78d;
+}
+
+.menu-toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid #fff;
+  border-radius: 0.3rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  margin: 0.3rem 0;
+  background: #fff;
+}
+
+main {
+  width: min(72rem, 100% - 2rem);
+  margin: 2rem auto;
+}
+
+.our-process-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.featured-prjt img {
+  width: 100%;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.seven-stages h1,
+.contact-info-section h2 {
+  color: var(--olive);
+}
+
+.seven-stages h1 {
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.seven-stages h3 {
+  margin-top: 1.75rem;
+}
+
+.seven-stages h5 {
+  margin: 1.25rem 0 0;
+  color: var(--olive);
+  font-size: 1rem;
+}
+
+.seven-stages p {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.contact-info-section {
+  padding: 2rem max(1rem, calc((100% - 72rem) / 2));
+  color: #fff;
+  background: #222;
+}
+
+.contact-info-section h2 {
+  margin-top: 0;
+}
+
+.contact-info-section address {
+  font-style: normal;
+}
+
+.contct-info-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.whatapp-btn a {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  color: #111;
+  background: #d7d78d;
+  text-decoration: none;
+}
+
+footer {
+  padding: 1rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .our-process-header-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .nav-wrapper,
+  .nav-links-wrapper {
+    justify-content: flex-end;
+  }
+
+  .nav-links-wrapper {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .page-links-wrapper {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    display: none;
+    min-width: 13rem;
+    padding: 0.5rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 0.25rem;
+    background: #111;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .page-links-wrapper.is-open {
+    display: flex;
+  }
+
+  .page-links-wrapper a {
+    display: block;
+    padding: 0.65rem;
+  }
+
+  .our-process-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .our-process-header-wrapper {
+    padding-inline: 1rem;
+  }
+
+  .social-media-wrapper {
+    gap: 0.65rem;
+  }
+}
